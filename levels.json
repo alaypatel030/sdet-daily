@@ -1,0 +1,37 @@
+[
+  {
+    "level": "Fresher",
+    "slug": "fresher",
+    "goal": "Write and run your first tests",
+    "first": 1,
+    "last": 89
+  },
+  {
+    "level": "Junior",
+    "slug": "junior",
+    "goal": "Write tests a team can keep working on",
+    "first": 90,
+    "last": 172
+  },
+  {
+    "level": "Mid-level",
+    "slug": "midlevel",
+    "goal": "Make tests fast, stable and trusted",
+    "first": 173,
+    "last": 253
+  },
+  {
+    "level": "Senior",
+    "slug": "senior",
+    "goal": "Design the framework and the test plan",
+    "first": 254,
+    "last": 312
+  },
+  {
+    "level": "Staff",
+    "slug": "staff",
+    "goal": "Lead testing across teams",
+    "first": 313,
+    "last": 365
+  }
+]

@@ -1,0 +1,11 @@
+name: Suggest a topic
+description: Something you want a lesson on.
+labels: [idea]
+body:
+  - type: textarea
+    id: topic
+    attributes: { label: What should a lesson teach?, description: "One thing, in a sentence or two." }
+    validations: { required: true }
+  - type: dropdown
+    id: level
+    attributes: { label: Who is it for?, options: [Fresher, Junior, Mid-level, Senior, Staff] }

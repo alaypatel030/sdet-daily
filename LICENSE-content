@@ -1,0 +1,7 @@
+The lesson text, scripts and notes in this repository (days/*/*.md and days/*/day.json) are
+licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code (build.py and days/*/*.ts) is under the MIT License in LICENSE.
+The fonts in fonts/ are under the SIL Open Font License 1.1 (fonts/OFL-*.txt).
+Playwright is a trademark of Microsoft. This course is independent and not affiliated with Microsoft.

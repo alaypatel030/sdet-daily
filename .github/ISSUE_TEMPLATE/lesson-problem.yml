@@ -1,0 +1,15 @@
+name: Something is wrong in a lesson
+description: The code fails, a step is unclear, or a fact is wrong.
+labels: [lesson]
+body:
+  - type: input
+    id: day
+    attributes: { label: Which day?, placeholder: "e.g. 1" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What went wrong?, description: "What you did, what you expected, what happened. Paste the error if there is one." }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Your versions, placeholder: "Node 22, Playwright 1.64.0, Windows 11" }
