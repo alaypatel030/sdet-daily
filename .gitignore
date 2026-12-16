@@ -9,3 +9,4 @@ playwright-report/
 curriculum.txt
 publishing/
 drafts/
+!site/media/*.mp4
