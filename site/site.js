@@ -14,7 +14,7 @@
 
   // ---- settings (applied before paint by the inline head script; this keeps them in step)
   const apply = () => {
-    root.dataset.theme = state.theme || 'system';
+    root.dataset.theme = state.theme || 'dark';
     root.dataset.text = state.text || 'm';
     root.dataset.code = state.code || 'm';
     root.dataset.motion = state.motion || 'system';
@@ -177,9 +177,18 @@
   // ---- the current day stays in view in the sidebar
   document.querySelector('.sidebar [aria-current=page]')?.scrollIntoView({ block: 'center' });
 
+  // ---- over the film the header is clear; once the page scrolls it turns to glass
+  const head = document.querySelector('.site-head');
+  if (head && document.body.classList.contains('home')) {
+    const onScroll = () => { head.classList.toggle('is-scrolled', scrollY > 24); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+
   // ---- the hero film: a pause button (it loops past 5 s), and it rests under reduced motion
   const pauseBtn = document.querySelector('[data-hero-pause]');
   const film = document.querySelector('video[data-hero]');
+  film?.addEventListener('playing', () => { film.classList.add('is-playing'); });
+  if (film && !film.paused && film.readyState > 2) film.classList.add('is-playing');
   pauseBtn?.addEventListener('click', () => {
     if (!film) return;
     if (film.paused) { film.play().catch(quiet); pauseBtn.setAttribute('aria-label', 'Pause the background video'); }

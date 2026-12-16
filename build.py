@@ -10,6 +10,7 @@ Inputs: levels.json (the five levels and their day ranges) and days/NNN/ for eac
     README.md    the chapter
     *.spec.ts    the lesson's code, a real Playwright test (most days)
     poster.jpg   a frame from the day's reel (optional)
+    cover.jpg    the long video's thumbnail, 1280x720 (the card and the top of the day's page)
 Days not released yet have no folder: the site shows them as "coming", with no title.
 """
 import html
@@ -108,7 +109,7 @@ ICON = {
 
 # Settings are read before the first paint, so a light theme or a bigger text size never flashes.
 EARLY_JS = ("try{var s=JSON.parse(localStorage.getItem('sdet-daily:v1')||'{}'),r=document.documentElement;"
-            "r.dataset.theme=s.theme||'system';r.dataset.text=s.text||'m';r.dataset.code=s.code||'m';"
+            "r.dataset.theme=s.theme||'dark';r.dataset.text=s.text||'m';r.dataset.code=s.code||'m';"
             "r.dataset.motion=s.motion||'system'}catch(e){}")
 
 
@@ -158,9 +159,8 @@ def page(title: str, desc: str, body: str, depth: int, levels: list[dict], days:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{SITE_URL}brand/profile-glass.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="{up}brand/icon-64.png">
 <link rel="preload" href="{up}fonts/geist-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/geist-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -191,7 +191,7 @@ def page(title: str, desc: str, body: str, depth: int, levels: list[dict], days:
 {body}
 </main>
 <footer class="site-foot">
-  <div class="container">
+  <div class="container"><div class="foot-panel">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="wordmark" href="{base}"><img src="{up}brand/icon-64.png" alt="" width="32" height="32">SDET Daily</a>
@@ -214,13 +214,13 @@ def page(title: str, desc: str, body: str, depth: int, levels: list[dict], days:
       <small>The videos use an AI voice; the code is real and tested. Playwright is a trademark of Microsoft; SDET Daily is independent and not affiliated with Microsoft.</small>
       <small>Code MIT · lessons CC BY 4.0</small>
     </div>
-  </div>
+  </div></div>
 </footer>
 
 <dialog id="settings" class="sheet" aria-labelledby="settings-title">
   <form method="dialog" class="sheet-in">
     <div class="sheet-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" aria-label="Close settings">{ICON["close"]}</button></div>
-    {radio_group("theme", "Theme", [("system", "System"), ("dark", "Dark"), ("light", "Light")], "system")}
+    {radio_group("theme", "Theme", [("dark", "Dark"), ("light", "Light"), ("system", "System")], "dark")}
     {radio_group("text", "Text size", [("s", "Small"), ("m", "Medium"), ("l", "Large")], "m")}
     {radio_group("code", "Code size", [("s", "Small"), ("m", "Medium"), ("l", "Large")], "m")}
     {radio_group("motion", "Motion", [("system", "System"), ("full", "Full"), ("reduce", "Reduced")], "system")}
@@ -296,6 +296,8 @@ def video_slot(d: dict) -> str:
         return (f'<div class="video" data-yt="{vid}"><button type="button" class="play" aria-label="Play the video lesson">'
                 f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">'
                 f'<span class="play-dot">{ICON["play"]}</span></button></div>{short}')
+    if has_cover(d):
+        return f'<div class="video"><img src="cover.jpg" alt="" width="1280" height="720"></div>'
     if (d["folder"] / "poster.jpg").is_file():
         return f'<img class="reel" src="poster.jpg" alt="A frame from day {d["day"]}’s video" width="540" height="960">'
     return ""
@@ -305,10 +307,16 @@ def read_minutes(md_text: str) -> int:
     return max(1, round(len(re.sub(r"```.*?```", "", md_text, flags=re.S).split()) / 200))
 
 
+def has_cover(d: dict) -> bool:
+    return d["out"] and (d["folder"] / "cover.jpg").is_file()
+
+
 def day_card(d: dict, up: str) -> str:
-    return (f'<li><a class="card" href="{up}{dpath(d["day"])}" data-day-link="{d["day"]}">'
+    cover = (f'<span class="cover"><img src="{up}{dpath(d["day"])}cover.jpg" alt="" width="1280" height="720" loading="lazy"></span>'
+             if has_cover(d) else "")
+    return (f'<li><a class="card" href="{up}{dpath(d["day"])}" data-day-link="{d["day"]}">{cover}<span class="card-body">'
             f'<span class="eyebrow">Day {d["day"]} · {esc(d["module"])}</span><b>{esc(d["title"])}</b>'
-            f'<span class="hook">{esc(d["hook"])}</span><span class="tick">{ICON["check"]} Done</span></a></li>')
+            f'<span class="hook">{esc(d["hook"])}</span><span class="tick">{ICON["check"]} Done</span></span></a></li>')
 
 
 def build_index(levels: list[dict], days: list[dict]) -> str:
@@ -338,7 +346,7 @@ def build_index(levels: list[dict], days: list[dict]) -> str:
     latest = f"""<section id="latest" aria-labelledby="latest-title"><div class="container">
   <div class="head"><h2 id="latest-title">Latest lessons</h2>
   <p>A new day comes out every evening at 5 PM New York time, with a video and a chapter you can read.</p></div>
-  <ul class="cards">{"".join(day_card(d, "") for d in reversed(out_days[-6:]))}</ul>
+  <ul class="cards" style="--n: {min(len(out_days), 3)}">{"".join(day_card(d, "") for d in reversed(out_days[-6:]))}</ul>
   <p class="more"><a class="link" href="days/">See every day {ICON["arrow"]}</a></p>
 </div></section>"""
 
@@ -519,8 +527,9 @@ def build() -> None:
         folder = OUT / "day" / f"{d['day']:03d}"
         folder.mkdir(parents=True)
         (folder / "index.html").write_text(build_day(d, levels, days))
-        if (d["folder"] / "poster.jpg").is_file():
-            shutil.copy(d["folder"] / "poster.jpg", folder / "poster.jpg")
+        for img in ("poster.jpg", "cover.jpg"):
+            if (d["folder"] / img).is_file():
+                shutil.copy(d["folder"] / img, folder / img)
     (HERE / "COURSE.md").write_text(build_course_md(levels, days))
     print(f"built: {sum(d['out'] for d in days)} of {DAYS} days out -> {OUT}")
 
