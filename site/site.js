@@ -10,6 +10,8 @@
   };
   const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode: settings last this visit */ } };
   let state = load();
+  // Google Analytics events, only when the site has GA4 (site.json) and usage stats are on in Settings
+  const track = (name, params = {}) => { if (typeof window.gtag === 'function' && state.analytics !== 'off') window.gtag('event', name, params); };
   state.done ??= [];
 
   // ---- settings (applied before paint by the inline head script; this keeps them in step)
@@ -29,7 +31,13 @@
   settings?.addEventListener('click', (e) => { if (e.target === settings) setOpen(settings, false); });
   settings?.querySelectorAll('input[type=radio]').forEach((r) => {
     r.checked = (state[r.name] || r.dataset.default) === r.value;
-    r.addEventListener('change', () => { state[r.name] = r.value; save(state); apply(); });
+    r.addEventListener('change', () => {
+      state[r.name] = r.value; save(state); apply();
+      if (r.name === 'analytics' && typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: r.value === 'off' ? 'denied' : 'granted' });
+      }
+      track('settings_change', { setting: r.name, value: r.value });
+    });
   });
   settings?.querySelector('[data-reset]')?.addEventListener('click', () => {
     if (confirm('Clear every day you marked as done?')) { state.done = []; save(state); progress(); }
@@ -67,8 +75,10 @@
   };
   document.querySelectorAll('[data-mark-done]').forEach((b) => b.addEventListener('click', () => {
     const n = +b.dataset.markDone;
-    state.done = state.done.includes(n) ? state.done.filter((d) => d !== n) : [...state.done, n].sort((a, c) => a - c);
+    const marking = !state.done.includes(n);
+    state.done = marking ? [...state.done, n].sort((a, c) => a - c) : state.done.filter((d) => d !== n);
     save(state); progress();
+    track(marking ? 'lesson_done' : 'lesson_undone', { day: n });
   }));
 
   // ---- Levels menu (disclosure) and the phone drawers
@@ -130,6 +140,7 @@
       e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + Math.min(hits.length, 12)) % Math.max(1, Math.min(hits.length, 12)); render();
       document.getElementById(`hit-${hits[active]?.day}`)?.scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter' && hits[active]) {
+      track('search', { search_term: input.value.trim(), day: hits[active].day });
       location.href = `${base}day/${String(hits[active].day).padStart(3, '0')}/`;
     }
   });
@@ -203,8 +214,15 @@
       f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?autoplay=1&rel=0`;
       f.title = 'Video lesson'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
       box.replaceChildren(f); f.focus();
+      track('video_play', { day: Number(box.dataset.day), video: 'full' });
     });
   });
+
+  // ---- what people click to watch: each platform's short, per day
+  document.querySelectorAll('[data-track]').forEach((a) => a.addEventListener('click', () => {
+    track(a.dataset.track, { platform: a.dataset.platform, day: Number(a.dataset.day) });
+  }));
+  document.querySelectorAll('a[rel=me]').forEach((a) => a.addEventListener('click', () => track('follow_click', { platform: a.textContent.trim() })));
 
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', apply);
   apply(); progress();

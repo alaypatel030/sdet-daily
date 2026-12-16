@@ -9,6 +9,8 @@ Inputs: levels.json (the five levels and their day ranges) and days/NNN/ for eac
     day.json     title, hook, what you learn, level, module
     README.md    the chapter
     *.spec.ts    the lesson's code, a real Playwright test (most days)
+    day.json     also "draft": true until Alay's go (not shown), and "videos" once posted:
+                 {"youtube": "<long video id>", "shorts": [{"youtube": "<id>", "tiktok": "<url>", "instagram": "<url>"}]}
     poster.jpg   a frame from the day's reel (optional)
     cover.jpg    the long video's thumbnail, 1280x720 (the card and the top of the day's page)
 Days not released yet have no folder: the site shows them as "coming", with no title.
@@ -28,6 +30,14 @@ MAX_HOOK_WORDS = 12
 MAX_LEARN_WORDS = 18
 REPO = "https://github.com/alaypatel030/sdet-daily"
 SITE_URL = "https://alaypatel030.github.io/sdet-daily/"
+# Google Analytics 4: the measurement id lives in site.json ({"ga4": "G-XXXXXXXXXX"}); empty means no analytics code.
+CONFIG = json.loads((HERE / "site.json").read_text()) if (HERE / "site.json").is_file() else {}
+GA4 = CONFIG.get("ga4", "")
+if GA4 and not re.fullmatch(r"G-[A-Z0-9]{6,12}", GA4):
+    raise SystemExit(f"site.json ga4 {GA4!r} is not a GA4 measurement id (G-XXXXXXXXXX)")
+# No analytics cookie until asked in the EEA, the UK and Switzerland; elsewhere on unless turned off in Settings.
+CONSENT_REGIONS = ("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE "
+                   "IS LI NO GB CH").split()
 SOCIAL = [("YouTube", "https://www.youtube.com/@SDETDaily"),
           ("Instagram", "https://www.instagram.com/sdet.daily/"),
           ("TikTok", "https://www.tiktok.com/@sdet.daily")]
@@ -44,7 +54,8 @@ def load() -> tuple[list[dict], list[dict]]:
     for n in range(1, DAYS + 1):
         folder = HERE / "days" / f"{n:03d}"
         lv = level_of(n)
-        if (folder / "day.json").is_file():
+        draft = (folder / "day.json").is_file() and json.loads((folder / "day.json").read_text()).get("draft")
+        if (folder / "day.json").is_file() and not draft:  # a draft waits for Alay's go (bin/sdet releases it)
             d = json.loads((folder / "day.json").read_text())
             if d["day"] != n:
                 raise SystemExit(f"{folder}/day.json says day {d['day']}")
@@ -113,6 +124,19 @@ EARLY_JS = ("try{var s=JSON.parse(localStorage.getItem('sdet-daily:v1')||'{}'),r
             "r.dataset.motion=s.motion||'system'}catch(e){}")
 
 
+def analytics_head() -> str:
+    if not GA4:
+        return ""
+    regions = json.dumps(CONSENT_REGIONS)
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script>\n'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+            "var off=false;try{off=JSON.parse(localStorage.getItem('sdet-daily:v1')||'{}').analytics==='off'}catch(e){}"
+            "var no={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};"
+            f"gtag('consent','default',Object.assign({{region:{regions}}},no));"
+            "gtag('consent','default',off?no:{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});"
+            f"gtag('js',new Date());gtag('config','{GA4}');</script>")
+
+
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -166,6 +190,7 @@ def page(title: str, desc: str, body: str, depth: int, levels: list[dict], days:
 <link rel="preload" href="{up}fonts/geist-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
 <script>{EARLY_JS}</script>
+{analytics_head()}
 <script src="{up}assets/site.js" defer></script>
 </head>
 <body class="{body_class}">
@@ -224,6 +249,7 @@ def page(title: str, desc: str, body: str, depth: int, levels: list[dict], days:
     {radio_group("text", "Text size", [("s", "Small"), ("m", "Medium"), ("l", "Large")], "m")}
     {radio_group("code", "Code size", [("s", "Small"), ("m", "Medium"), ("l", "Large")], "m")}
     {radio_group("motion", "Motion", [("system", "System"), ("full", "Full"), ("reduce", "Reduced")], "system")}
+    {radio_group("analytics", "Usage stats (anonymous, Google Analytics)", [("on", "On"), ("off", "Off")], "on") if GA4 else ""}
     <fieldset class="seg"><legend>Your progress</legend>
       <p class="hint">Saved in this browser only. Nothing is sent anywhere.</p>
       <div class="row"><button type="button" class="btn small ghost" data-export>Download progress</button><button type="button" class="btn small ghost" data-reset>Clear progress</button></div>
@@ -287,20 +313,33 @@ def sidebar(d: dict, levels: list[dict], days: list[dict]) -> str:
     return f'<ul class="outline">{"".join(parts)}</ul>'
 
 
-def video_slot(d: dict) -> str:
-    """The day's long video once it is published (day.json "youtube"), else its reel frame, else nothing."""
-    if d.get("youtube"):
-        vid = esc(d["youtube"])
-        short = (f'<p class="video-alt"><a class="link" href="https://www.youtube.com/shorts/{esc(d["short"])}">'
-                 f'Watch the one-minute version</a></p>') if d.get("short") else ""
-        return (f'<div class="video" data-yt="{vid}"><button type="button" class="play" aria-label="Play the video lesson">'
-                f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">'
-                f'<span class="play-dot">{ICON["play"]}</span></button></div>{short}')
-    if has_cover(d):
-        return f'<div class="video"><img src="cover.jpg" alt="" width="1280" height="720"></div>'
-    if (d["folder"] / "poster.jpg").is_file():
-        return f'<img class="reel" src="poster.jpg" alt="A frame from day {d["day"]}’s video" width="540" height="960">'
-    return ""
+def watch_block(d: dict) -> str:
+    """Watch this lesson: the short on YouTube Shorts, Instagram and TikTok, then the full video (YouTube only).
+    Before the videos are posted: the long video's thumbnail."""
+    v = d.get("videos", {})
+    rows = []
+    shorts = v.get("shorts", [])
+    for i, sh in enumerate(shorts):
+        links = [(f"https://www.youtube.com/shorts/{esc(sh['youtube'])}", "YouTube Shorts", "youtube_short") if sh.get("youtube") else None,
+                 (esc(sh["instagram"]), "Instagram", "instagram") if sh.get("instagram") else None,
+                 (esc(sh["tiktok"]), "TikTok", "tiktok") if sh.get("tiktok") else None]
+        pills = "".join(f'<li><a class="pill" href="{u}" data-track="watch_short" data-platform="{k}" data-day="{d["day"]}">{n}{ICON["arrow"]}</a></li>'
+                        for u, n, k in filter(None, links))
+        name = f"The short: {esc(sh['title'])}" if sh.get("title") and len(shorts) > 1 else "Watch the short"
+        rows.append(f'<div class="short-row"><span class="short-name">{name}</span><ul>{pills}</ul></div>')
+    if v.get("youtube"):
+        vid = esc(v["youtube"])
+        long_ = (f'<div class="video" data-yt="{vid}" data-day="{d["day"]}"><button type="button" class="play" aria-label="Play the full video lesson">'
+                 f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">'
+                 f'<span class="play-dot">{ICON["play"]}</span></button></div>')
+    elif has_cover(d):
+        long_ = '<div class="video"><img src="cover.jpg" alt="" width="1280" height="720"></div>'
+    else:
+        long_ = ""
+    if not rows and not long_:
+        return ""
+    head = '<h2 class="watch-title">Full video</h2>' if rows and v.get("youtube") else ""
+    return f'<section class="watch" aria-label="Watch this lesson">{"".join(rows)}{head}{long_}</section>'
 
 
 def read_minutes(md_text: str) -> int:
@@ -430,7 +469,7 @@ def build_day(d: dict, levels: list[dict], days: list[dict]) -> str:
   <nav class="sidebar" aria-label="Course outline">{outline}</nav>
   <article class="day">
     {head}
-    {video_slot(d)}
+    {watch_block(d)}
     <div class="chapter">{chapter}</div>
     {code_box}
     <div class="finish"><button type="button" class="btn done-btn" data-mark-done="{n}" aria-pressed="false">{ICON["check"]}<span data-label>Mark as done</span></button>

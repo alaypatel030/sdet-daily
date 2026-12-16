@@ -5,5 +5,21 @@
   "hook": "One test a day. 365 days. Fresher to staff.",
   "learn": "What this course is, who it is for, and how each day works.",
   "level": "Fresher",
-  "module": "Start here"
+  "module": "Start here",
+  "videos": {
+    "shorts": [
+      {
+        "title": "What is an SDET?",
+        "youtube": "vLt8epfYpRQ",
+        "instagram": "https://www.instagram.com/reel/Dg_efuuxxEQ/",
+        "tiktok": "https://www.tiktok.com/@sdet.daily/video/7719716749720997133"
+      },
+      {
+        "title": "One lesson a day for 365 days",
+        "youtube": "hx5-9OorEEY",
+        "instagram": "https://www.instagram.com/reel/Dg_esSJxOTn/",
+        "tiktok": "https://www.tiktok.com/@sdet.daily/video/7719717148192443662"
+      }
+    ]
+  }
 }

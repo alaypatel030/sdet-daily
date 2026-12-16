@@ -74,3 +74,24 @@ test.describe('desktop', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('What you need');
   });
 });
+
+test.describe('watch this lesson', () => {
+  test.skip(({ isMobile }) => isMobile, 'the phone has its own spec');
+
+  test('day 1 links each short on YouTube Shorts, Instagram and TikTok', async ({ page }) => {
+    await page.goto('./day/001/');
+    const watch = page.getByRole('region', { name: 'Watch this lesson' });
+    await expect(watch.getByRole('link', { name: 'YouTube Shorts' }).first()).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.youtube\.com\/shorts\/[\w-]{11}$/,
+    );
+    await expect(watch.getByRole('link', { name: 'Instagram' }).first()).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.instagram\.com\/reel\//,
+    );
+    await expect(watch.getByRole('link', { name: 'TikTok' }).first()).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.tiktok\.com\/@sdet\.daily\/video\/\d+$/,
+    );
+  });
+});
