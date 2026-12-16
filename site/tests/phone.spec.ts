@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+// Test runs never count as visitors in Google Analytics.
+test.beforeEach(async ({ context }) => {
+  await context.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());
+});
+
 test('on a phone the menu opens as a drawer with every main link', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Open the menu' }).click();

@@ -1,5 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+// Test runs never count as visitors in Google Analytics.
+test.beforeEach(async ({ context }) => {
+  await context.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());
+});
+
 test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'the phone has its own spec');
 
@@ -107,5 +112,17 @@ test.describe('watch this lesson', () => {
       'target',
       '_blank',
     );
+  });
+
+  test('usage stats can be turned off in settings', async ({ page }) => {
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Settings' }).first().click();
+    const off = page
+      .getByRole('group', { name: /Usage stats/ })
+      .getByRole('radio', { name: 'Off' });
+    await off.check();
+    await page.reload();
+    await page.getByRole('button', { name: 'Settings' }).first().click();
+    await expect(off).toBeChecked();
   });
 });
