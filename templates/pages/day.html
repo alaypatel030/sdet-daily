@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{%- import "components/ui.html" as ui %}
+{% block main %}
+{%- set n = day.number %}
+<div class="docs">
+  <nav class="sidebar" aria-label="Course outline">{{ ui.outline(course, day) }}</nav>
+  <article class="day">
+    <header class="day-head">
+      <p class="eyebrow">Day {{ n }} of {{ course.total }} · <a href="../../days/#{{ day.level.slug }}">{{ day.level.name }}</a> · {{ day.module }}</p>
+      <h1>{{ day.title }}</h1>
+      <p class="lead">{{ day.hook }}</p>
+      <div class="learn"><b>You will learn</b><p>{{ day.learn }}</p></div>
+      <div class="meta"><span>{{ minutes }} min read</span>
+        <button type="button" class="btn small ghost done-btn" data-mark-done="{{ n }}" aria-pressed="false">{{ icon("check") }}<span data-label>Mark as done</span></button>
+        <button type="button" class="btn small ghost course-btn" data-drawer="course">Course outline</button></div>
+    </header>
+    {{ ui.watch(day) }}
+    <div class="chapter">{{ chapter }}</div>
+    {%- if day.specs %}
+    <aside class="code-box"><b>The code</b><p>This lesson’s test passes in CI on every change.</p>
+      <a class="link" href="{{ cfg.repo }}/tree/main/days/{{ day.slug }}">Open day {{ n }} on GitHub {{ icon("arrow") }}</a></aside>
+    {%- endif %}
+    <div class="finish"><button type="button" class="btn done-btn" data-mark-done="{{ n }}" aria-pressed="false">{{ icon("check") }}<span data-label>Mark as done</span></button>
+      <a class="link" href="{{ cfg.repo }}/issues/new?title={{ ('Day ' ~ n ~ ': ') | urlencode }}">Found a mistake? Tell us</a></div>
+    <nav class="pager" aria-label="Previous and next day">
+      {%- if prev %}<a href="../{{ prev.slug }}/" rel="prev"><span>Previous</span><b>Day {{ prev.number }}: {{ prev.title }}</b></a>
+      {%- else %}<span></span>{% endif %}
+      {%- if next and next.out %}<a class="next" href="../{{ next.slug }}/" rel="next"><span>Next</span><b>Day {{ next.number }}: {{ next.title }}</b></a>
+      {%- elif next %}<p class="next later-day"><span>Next</span><b>Day {{ next.number }} comes out tomorrow</b></p>{% endif %}
+    </nav>
+  </article>
+  {%- if toc %}
+  <nav class="toc" aria-label="On this page" data-toc><h2>On this page</h2><ul>
+    {%- for id, text in toc %}<li><a href="#{{ id }}">{{ text | safe }}</a></li>{% endfor %}
+  </ul></nav>
+  {%- endif %}
+</div>
+{% endblock %}
+{% block after %}
+<dialog id="course" class="drawer left" aria-label="Course outline"><div class="drawer-in">
+  <form method="dialog" class="drawer-head"><span class="wordmark">Course outline</span><button class="icon-btn" aria-label="Close the outline">{{ icon("close") }}</button></form>
+  {{ ui.outline(course, day) }}</div></dialog>
+{% endblock %}

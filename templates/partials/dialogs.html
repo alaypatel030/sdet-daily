@@ -1,0 +1,35 @@
+<dialog id="settings" class="sheet" aria-labelledby="settings-title">
+  <form method="dialog" class="sheet-in">
+    <div class="sheet-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" aria-label="Close settings">{{ icon("close") }}</button></div>
+    {%- for s in settings %}
+    {{ ui.radio_group(s) }}
+    {%- endfor %}
+    <fieldset class="seg"><legend>Your progress</legend>
+      <p class="hint">Saved in this browser only. Nothing is sent anywhere.</p>
+      <div class="row"><button type="button" class="btn small ghost" data-export>Download progress</button><button type="button" class="btn small ghost" data-reset>Clear progress</button></div>
+    </fieldset>
+  </form>
+</dialog>
+
+<dialog id="search" class="palette" aria-label="Search lessons">
+  <div class="palette-in">
+    <label class="palette-field">{{ icon("search") }}<span class="visually-hidden">Search lessons</span>
+      <input type="search" placeholder="Search by day, topic or word" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list"></label>
+    <ul id="search-results" role="listbox" aria-label="Lessons"></ul>
+    <p class="palette-empty" data-empty hidden>No lesson matches yet. A new one comes out every day.</p>
+    <p class="palette-keys"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+  </div>
+</dialog>
+
+<dialog id="menu" class="drawer" aria-label="Menu">
+  <nav class="drawer-in" aria-label="Menu">
+    <form method="dialog" class="drawer-head"><span class="wordmark">{{ cfg.name }}</span><button class="icon-btn" aria-label="Close the menu">{{ icon("close") }}</button></form>
+    <ul class="drawer-links">
+      <li><a href="{{ up }}{{ course.day(1).path }}">Start here</a></li>
+      <li><a href="{{ up }}days/">All days</a></li>
+      <li><a href="{{ cfg.social_url('youtube') }}">Watch on YouTube</a></li>
+    </ul>
+    <h2>Levels</h2>
+    <ul class="drawer-levels">{{ ui.levels_menu(course, up) }}</ul>
+  </nav>
+</dialog>

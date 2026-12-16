@@ -1,0 +1,17 @@
+<header class="site-head">
+  <div class="bar">
+    <a class="wordmark" href="{{ base }}"><img src="{{ up }}brand/icon-64.png" alt="" width="32" height="32">{{ cfg.name }}</a>
+    <nav class="primary" aria-label="Main"><ul>
+      <li><a href="{{ up }}{{ course.day(1).path }}"{{ ui.current(here == "start") }}>Start here</a></li>
+      <li class="has-menu"><button type="button" class="nav-btn" data-disclosure aria-expanded="false" aria-controls="levels-menu">Levels {{ icon("down") }}</button>
+        <div class="mega" id="levels-menu" hidden><ul>{{ ui.levels_menu(course, up) }}</ul></div></li>
+      <li><a href="{{ up }}days/"{{ ui.current(here == "days") }}>All days</a></li>
+      <li><a href="{{ cfg.social_url('youtube') }}">Watch</a></li>
+    </ul></nav>
+    <div class="tools">
+      <button type="button" class="search-btn" data-open-search aria-label="Search lessons" aria-keyshortcuts="/ Control+K Meta+K">{{ icon("search") }}<span>Search lessons</span><kbd>/</kbd></button>
+      <button type="button" class="icon-btn" data-open-settings aria-label="Settings">{{ icon("gear") }}</button>
+      <button type="button" class="icon-btn menu-btn" data-drawer="menu" aria-label="Open the menu">{{ icon("menu") }}</button>
+    </div>
+  </div>
+</header>

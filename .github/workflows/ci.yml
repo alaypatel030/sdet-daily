@@ -31,7 +31,9 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pipx run ruff==0.15.0 check sitegen build.py tests/py
+      - run: python -m pytest -q tests/py   # the generator: settings, content rules, drafts, links, full build
       - run: python build.py
       - run: npx playwright test -c playwright.site.config.ts   # the website itself, on the built _site
       - if: failure()

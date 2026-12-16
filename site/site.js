@@ -15,11 +15,9 @@
   state.done ??= [];
 
   // ---- settings (applied before paint by the inline head script; this keeps them in step)
+  const defaults = JSON.parse(root.dataset.defaults || '{}'); // from site.json, written by the build
   const apply = () => {
-    root.dataset.theme = state.theme || 'dark';
-    root.dataset.text = state.text || 'm';
-    root.dataset.code = state.code || 'm';
-    root.dataset.motion = state.motion || 'system';
+    Object.entries(defaults).forEach(([k, v]) => { root.dataset[k] = state[k] || v; });
     const reduce = state.motion === 'reduce' ||
       (state.motion !== 'full' && matchMedia('(prefers-reduced-motion: reduce)').matches);
     document.querySelectorAll('video[data-hero]').forEach((v) => { if (reduce) v.pause(); else v.play().catch(quiet); });

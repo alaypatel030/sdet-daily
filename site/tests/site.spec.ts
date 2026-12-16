@@ -94,4 +94,18 @@ test.describe('watch this lesson', () => {
       /^https:\/\/www\.tiktok\.com\/@sdet\.daily\/video\/\d+$/,
     );
   });
+
+  test('a short opens on its platform in a new tab and the course stays open', async ({ page }) => {
+    await page.goto('./day/001/');
+    const tiktok = page
+      .getByRole('region', { name: 'Watch this lesson' })
+      .getByRole('link', { name: 'TikTok' })
+      .first();
+    await expect(tiktok).toHaveAttribute('target', '_blank');
+    await expect(tiktok).toHaveAttribute('rel', /noopener/);
+    await expect(page.getByRole('link', { name: /Next.*Day 2/ })).not.toHaveAttribute(
+      'target',
+      '_blank',
+    );
+  });
 });

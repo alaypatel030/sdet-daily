@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{%- import "components/ui.html" as ui %}
+{% block main %}
+{%- set newest = course.newest %}
+{%- set released = course.released %}
+<section class="hero" data-enter aria-labelledby="hero-title">
+  <video class="hero-media" data-hero autoplay muted loop playsinline preload="metadata" poster="assets/media/hero.jpg" aria-hidden="true">
+    <source src="assets/media/hero.mp4" type="video/mp4"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-in">
+    <a class="chip" href="{{ newest.path }}"><span class="dot" aria-hidden="true"></span>New today · Day {{ newest.number }}: {{ newest.title }}</a>
+    <h1 id="hero-title">Learn Playwright with TypeScript, one day at a time.</h1>
+    <p class="lead">{{ course.total }} short lessons, from your first test to staff level. Every lesson’s code runs as a real test before it ships.</p>
+    <div class="actions">
+      <a class="btn" href="{{ course.day(1).path }}" data-continue="{{ newest.number }}"><span data-label>Start with day 1</span>{{ icon("arrow") }}</a>
+      <a class="btn ghost" href="days/">Browse all days</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Lessons</dt><dd>{{ course.total }}</dd></div><div><dt>Levels</dt><dd>{{ course.levels | length }}</dd></div>
+      <div><dt>Out now</dt><dd>{{ released | length }}</dd></div><div><dt>Price</dt><dd>Free</dd></div>
+    </dl>
+  </div>
+  <button type="button" class="hero-pause" data-hero-pause aria-label="Pause the background video">{{ icon("pause") }}</button>
+</section>
+
+<section id="latest" aria-labelledby="latest-title"><div class="container">
+  <div class="head"><h2 id="latest-title">Latest lessons</h2>
+  <p>A new day comes out every evening at {{ cfg.release_time }}, with a video and a chapter you can read.</p></div>
+  {%- set latest = (released | reverse | list)[:cfg.limits.latest_cards] %}
+  <ul class="cards" style="--n: {{ [latest | length, 3] | min }}">
+    {%- for d in latest %}{{ ui.day_card(d, "") }}{% endfor %}
+  </ul>
+  <p class="more"><a class="link" href="days/">See every day {{ icon("arrow") }}</a></p>
+</div></section>
+
+<section id="path" aria-labelledby="path-title"><div class="container">
+  <div class="head"><h2 id="path-title">{{ course.levels | length | spell | capitalize }} levels, one path</h2>
+  <p>New to testing? Start at day 1. Already testing at work? Jump to the level where it gets new for you.</p></div>
+  <ol class="lvls">
+    {%- for lv in course.levels %}
+    {%- set out = course.released_in(lv) | length %}
+    <li class="lvl"><h3>{{ lv.name }}</h3><p>{{ lv.goal }}.</p>
+      <p class="range">Days {{ lv.first }}–{{ lv.last }} · {{ lv.size }} lessons</p>
+      <div class="meter" data-level-bar="{{ lv.first }},{{ lv.last }},{{ out }}" role="presentation"><i></i></div>
+      <p class="range"><span data-count>0 done</span></p>
+      {%- if out %}<a class="link" href="{{ course.day(lv.first).path }}">Start at day {{ lv.first }} {{ icon("arrow") }}</a>
+      {%- else %}<span class="later">Opens on day {{ lv.first }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+  <div class="map" aria-label="All {{ course.total }} days: {{ released | length }} out, {{ course.total - released | length }} to come">
+    {%- for lv in course.levels %}
+    <div class="map-row"><h3>{{ lv.name }}</h3><ul class="cells">
+      {%- for n in range(lv.first, lv.last + 1) %}
+      {%- set d = course.day(n) %}
+      {%- if d.out %}<li class="out"><a href="{{ d.path }}" data-day-link="{{ n }}" aria-label="Day {{ n }}: {{ d.title }}"></a></li>
+      {%- else %}<li class="{{ 'review' if course.is_review(n) else 'lesson' }}"><span aria-hidden="true"></span></li>{% endif %}
+      {%- endfor %}
+    </ul></div>
+    {%- endfor %}
+  </div>
+  <ul class="legend"><li><i class="i-out"></i>Out now</li><li><i class="i-done"></i>Done by you</li><li><i></i>Coming</li><li><i class="i-review"></i>Review day</li></ul>
+</div></section>
+
+<section id="how" aria-labelledby="how-title"><div class="container">
+  <div class="head"><h2 id="how-title">How a day works</h2>
+  <p>Fifteen minutes a day. Watch, read, run, and mark the day done.</p></div>
+  <ol class="steps">
+    <li><h3>Watch the video</h3><p>A one-minute short for the idea and a longer video that builds it. The short is on {{ cfg.shorts | map(attribute="label") | and_list }}.</p></li>
+    <li><h3>Read the chapter</h3><p>The same idea in plain words on the day’s page, with code you can copy in one click.</p></li>
+    <li><h3>Run the code</h3><p>Every lesson’s test passes in CI on every change. Clone the repo and watch it go green.</p></li>
+  </ol>
+</div></section>
+
+<section class="close" aria-labelledby="close-title"><div class="container close-in">
+  <h2 id="close-title">Your first test is a few days away.</h2>
+  <div class="actions"><a class="btn" href="{{ course.day(1).path }}">Start with day 1 {{ icon("arrow") }}</a>
+  <a class="btn ghost" href="{{ cfg.social_url('youtube') }}">Follow on YouTube</a></div>
+</div></section>
+{% endblock %}

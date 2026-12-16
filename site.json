@@ -1,1 +1,36 @@
-{"ga4": ""}
+{
+  "$comment": "Everything about the site that is not code or course content. build.py reads it; sitegen/config.py checks it.",
+  "name": "SDET Daily",
+  "description": "365 short lessons in Playwright with TypeScript, from your first test to staff level. Real code, tested.",
+  "tagline": "One Playwright lesson a day for 365 days, in TypeScript. Free, with code that runs.",
+  "url": "https://alaypatel030.github.io/sdet-daily/",
+  "repo": "https://github.com/alaypatel030/sdet-daily",
+  "days": 365,
+  "review_every": 7,
+  "release_time": "5 PM New York time",
+  "limits": { "hook_words": 12, "learn_words": 18, "words_per_minute": 200, "latest_cards": 6 },
+  "social": [
+    { "id": "youtube", "name": "YouTube", "url": "https://www.youtube.com/@SDETDaily" },
+    { "id": "instagram", "name": "Instagram", "url": "https://www.instagram.com/sdet.daily/" },
+    { "id": "tiktok", "name": "TikTok", "url": "https://www.tiktok.com/@sdet.daily" }
+  ],
+  "shorts": [
+    { "id": "youtube", "label": "YouTube Shorts", "link": "https://www.youtube.com/shorts/{}" },
+    { "id": "instagram", "label": "Instagram", "link": "{}" },
+    { "id": "tiktok", "label": "TikTok", "link": "{}" }
+  ],
+  "settings": [
+    { "name": "theme", "label": "Theme", "default": "dark", "options": [["dark", "Dark"], ["light", "Light"], ["system", "System"]] },
+    { "name": "text", "label": "Text size", "default": "m", "options": [["s", "Small"], ["m", "Medium"], ["l", "Large"]] },
+    { "name": "code", "label": "Code size", "default": "m", "options": [["s", "Small"], ["m", "Medium"], ["l", "Large"]] },
+    { "name": "motion", "label": "Motion", "default": "system", "options": [["system", "System"], ["full", "Full"], ["reduce", "Reduced"]] }
+  ],
+  "analytics": {
+    "ga4": "",
+    "consent_regions": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]
+  },
+  "legal": [
+    "The videos use an AI voice; the code is real and tested. Playwright is a trademark of Microsoft; SDET Daily is independent and not affiliated with Microsoft.",
+    "Code MIT · lessons CC BY 4.0"
+  ]
+}

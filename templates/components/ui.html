@@ -1,0 +1,69 @@
+{#- Reusable parts. Each macro takes the data it shows; none reaches for globals beyond icon() and cfg. -#}
+
+{% macro current(on) %}{% if on %} aria-current="page"{% endif %}{% endmacro %}
+
+{% macro radio_group(s) -%}
+<fieldset class="seg"><legend>{{ s.label }}</legend><div>
+  {%- for value, text in s.options %}<label><input type="radio" name="{{ s.name }}" value="{{ value }}" data-default="{{ s.default }}"><span>{{ text }}</span></label>{% endfor -%}
+</div></fieldset>
+{%- endmacro %}
+
+{% macro levels_menu(course, up) -%}
+{%- for lv in course.levels %}
+{%- set out = course.released_in(lv) | length %}
+<li><a href="{{ up }}days/#{{ lv.slug }}"><b>{{ lv.name }}</b><span>{{ lv.goal }}</span><small>Days {{ lv.first }}–{{ lv.last }} · {{ (out ~ " out") if out else ("Starts on day " ~ lv.first) }}</small></a></li>
+{%- endfor %}
+{%- endmacro %}
+
+{% macro day_card(d, up) -%}
+<li><a class="card" href="{{ up }}{{ d.path }}" data-day-link="{{ d.number }}">
+  {%- if d.has_cover %}<span class="cover"><img src="{{ up }}{{ d.path }}cover.jpg" alt="" width="1280" height="720" loading="lazy"></span>{% endif -%}
+  <span class="card-body"><span class="eyebrow">Day {{ d.number }} · {{ d.module }}</span><b>{{ d.title }}</b>
+  <span class="hook">{{ d.hook }}</span><span class="tick">{{ icon("check") }} Done</span></span></a></li>
+{%- endmacro %}
+
+{% macro watch(d) -%}
+{#- The short on every platform it was posted to, then the full video (YouTube only); before posting, the cover. -#}
+{%- if d.shorts or d.youtube or d.has_cover %}
+<section class="watch" aria-label="Watch this lesson">
+  {%- for sh in d.shorts %}
+  <div class="short-row"><span class="short-name">{{ ("The short: " ~ sh.title) if sh.title and d.shorts | length > 1 else "Watch the short" }}</span><ul>
+    {%- for p in cfg.shorts if sh.links.get(p.id) %}
+    <li><a class="pill" href="{{ p.url(sh.links[p.id]) }}" data-track="watch_short" data-platform="{{ p.id }}" data-day="{{ d.number }}">{{ p.label }}{{ icon("arrow") }}</a></li>
+    {%- endfor %}
+  </ul></div>
+  {%- endfor %}
+  {%- if d.youtube %}
+  {%- if d.shorts %}<h2 class="watch-title">Full video</h2>{% endif %}
+  <div class="video" data-yt="{{ d.youtube }}" data-day="{{ d.number }}"><button type="button" class="play" aria-label="Play the full video lesson">
+    <img src="https://i.ytimg.com/vi/{{ d.youtube }}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play-dot">{{ icon("play") }}</span></button></div>
+  {%- elif d.has_cover %}
+  <div class="video"><img src="cover.jpg" alt="" width="1280" height="720"></div>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- endmacro %}
+
+{% macro outline(course, current_day) -%}
+<ul class="outline">
+{%- for row in course.outline() %}
+  {%- set lv = row.level %}
+  {%- if not row.count %}
+  <li class="lv later"><span>{{ lv.name }}</span><small>Day {{ lv.first }}</small></li>
+  {%- else %}
+  <li class="lv"><details{% if lv == current_day.level %} open{% endif %}><summary>{{ lv.name }}<small>{{ row.count }} of {{ lv.size }}</small></summary><ul>
+    {%- for module, days in row.modules.items() %}
+    <li class="mod"><h3>{{ module }}</h3><ul>
+      {%- for x in days %}
+      <li><a href="../{{ x.slug }}/" data-day-link="{{ x.number }}"{{ current(x.number == current_day.number) }}><span class="n">{{ x.number }}</span><span class="t">{{ x.title }}</span><span class="tick">{{ icon("check") }}</span></a></li>
+      {%- endfor %}
+    </ul></li>
+    {%- endfor %}
+    {%- if row.soon %}
+    <li class="mod"><ul><li class="soon"><span class="n">{{ row.soon }}</span><span class="t">Out tomorrow</span></li></ul></li>
+    {%- endif %}
+  </ul></details></li>
+  {%- endif %}
+{%- endfor %}
+</ul>
+{%- endmacro %}

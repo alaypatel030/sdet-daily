@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{%- import "components/ui.html" as ui %}
+{% block main %}
+{%- set released = course.released %}
+<div class="container all">
+  <header class="page-head"><h1>All days</h1>
+  <p class="lead">{{ released | length }} of {{ course.total }} lessons are out. A new one every day.</p></header>
+  <form class="filters" data-filters role="search" onsubmit="return false">
+    <label class="field"><span>Find a lesson</span><input name="q" type="search" placeholder="Locators, assertions, day 12…" autocomplete="off"></label>
+    <label class="field"><span>Level</span><select name="level"><option value="">All levels</option>
+      {%- for lv in course.levels %}<option value="{{ lv.slug }}">{{ lv.name }}</option>{% endfor %}</select></label>
+    <output data-shown aria-live="polite"></output>
+  </form>
+  {%- for row in course.outline() %}
+  {%- set lv = row.level %}
+  <section class="lv-block" id="{{ lv.slug }}" aria-labelledby="h-{{ lv.slug }}">
+    <div class="lv-head"><h2 id="h-{{ lv.slug }}">{{ lv.name }}</h2><p>{{ lv.goal }}. Days {{ lv.first }}–{{ lv.last }}.</p></div>
+    <ul class="rows">
+      {%- for d in course.released_in(lv) %}
+      <li data-row data-level="{{ lv.slug }}"><a href="../{{ d.path }}" data-day-link="{{ d.number }}"><span class="n">Day {{ d.number }}</span>
+        <span class="t"><b>{{ d.title }}</b><span>{{ d.hook }}</span></span><span class="m">{{ d.module }}</span><span class="tick">{{ icon("check") }}</span></a></li>
+      {%- endfor %}
+      {%- if row.soon %}
+      <li class="soon" data-row data-level="{{ lv.slug }}"><span class="n">Day {{ row.soon }}</span><span class="t"><b>Out tomorrow at {{ cfg.release_time }}</b></span></li>
+      {%- elif not row.count %}
+      <li class="soon" data-row data-level="{{ lv.slug }}"><span class="n">Day {{ lv.first }}</span><span class="t"><b>This level opens on day {{ lv.first }}</b></span></li>
+      {%- endif %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
+{% endblock %}

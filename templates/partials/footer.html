@@ -1,0 +1,33 @@
+<footer class="site-foot">
+  <div class="container"><div class="foot-panel">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="{{ base }}"><img src="{{ up }}brand/icon-64.png" alt="" width="32" height="32">{{ cfg.name }}</a>
+        <p>{{ cfg.tagline }}</p>
+      </div>
+      <nav aria-label="Course"><h2>Course</h2><ul>
+        <li><a href="{{ up }}{{ course.day(1).path }}">Start with day 1</a></li>
+        <li><a href="{{ up }}days/">All days</a></li>
+        {%- for lv in course.levels %}
+        <li><a href="{{ up }}days/#{{ lv.slug }}">{{ lv.name }}</a></li>
+        {%- endfor %}
+      </ul></nav>
+      <nav aria-label="Watch"><h2>Watch</h2><ul>
+        {%- for s in cfg.social %}
+        <li><a href="{{ s.url }}" rel="me">{{ s.name }}</a></li>
+        {%- endfor %}
+      </ul></nav>
+      <nav aria-label="Project"><h2>Project</h2><ul>
+        <li><a href="{{ cfg.repo }}">Code on GitHub</a></li>
+        <li><a href="{{ cfg.repo }}/blob/main/CONTRIBUTING.md">Contribute</a></li>
+        <li><a href="{{ cfg.repo }}/issues/new">Report a mistake</a></li>
+        <li><button type="button" class="link-btn" data-open-settings>Settings</button></li>
+      </ul></nav>
+    </div>
+    <div class="foot-base">
+      {%- for line in cfg.legal %}
+      <small>{{ line }}</small>
+      {%- endfor %}
+    </div>
+  </div></div>
+</footer>
