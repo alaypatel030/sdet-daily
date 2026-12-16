@@ -472,3 +472,11 @@ pre { background: linear-gradient(155deg, oklch(18% 0.01 262 / 0.92), oklch(11% 
 .watch-title { margin-top: var(--space-sm); font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.02em; }
 .watch .video { margin-bottom: 0; }
 @media (max-width: 40rem) { .short-row { padding: var(--space-md); } .short-row ul { width: 100%; } .pill { flex: 1; justify-content: center; } }
+
+/* ---------- glass, fast ----------
+ * A live blur (backdrop-filter) is costly: every frame re-blurs what is behind. Panels that sit on the page's own smooth
+ * light look the same without it (a blurred gradient is the gradient), so only glass with something moving behind it
+ * keeps the live blur: the header, the menus and dialogs, the pinned filter bar, and the hero's chip and facts. */
+:is(.card, .lvl, .steps li, .learn, .code-box, .pager a, .pager p, .close-in, .sidebar, .toc, .rows, .foot-panel, .video,
+    .day-head .meta .btn.ghost, .chapter blockquote, .chapter table, .short-row, pre) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
