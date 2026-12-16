@@ -1,0 +1,9 @@
+{
+  "day": 2,
+  "kind": "lesson",
+  "title": "What you need",
+  "hook": "A laptop and two free tools. Here is the exact list.",
+  "learn": "Node.js 22, 24 or 26, VS Code, and Windows 11, macOS 14 or Linux.",
+  "level": "Fresher",
+  "module": "Start here"
+}

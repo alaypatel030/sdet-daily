@@ -7,6 +7,7 @@ Every released day of SDET Daily, by level. A new one every day.
 Write and run your first tests.
 
 - Day 1: [Welcome to SDET Daily](days/001/README.md)
+- Day 2: [What you need](days/002/README.md)
 
 ## Junior: days 90 to 172
 
