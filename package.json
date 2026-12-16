@@ -4,11 +4,20 @@
   "description": "SDET Daily: every lesson's code, run as real Playwright tests.",
   "scripts": {
     "test": "playwright test",
-    "build": "python3 build.py"
+    "build": "python3 build.py",
+    "lint": "eslint .",
+    "format:check": "prettier --check days playwright.config.ts eslint.config.mjs",
+    "typecheck": "tsc -p .",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && playwright test"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.64.0",
     "@types/node": "22.20.8",
-    "typescript": "5.5.4"
+    "eslint": "10.17.0",
+    "eslint-plugin-playwright": "2.12.3",
+    "prettier": "3.10.3",
+    "typescript": "5.5.4",
+    "typescript-eslint": "8.76.0"
   }
 }

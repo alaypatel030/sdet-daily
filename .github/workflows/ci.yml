@@ -1,7 +1,10 @@
 name: CI
 
-# Every pull request: run every lesson's code as a real Playwright test, then make sure the site still builds.
+# Every push and pull request: types, lint, format, then every lesson's code as a real Playwright test in all three
+# engines, then the site build.
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -19,9 +22,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx tsc -p .
-      - run: npx playwright test --pass-with-no-tests
+      - run: npx playwright install --with-deps
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npx playwright test --pass-with-no-tests   # days without code (welcome, setup) have no spec yet
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
