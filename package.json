@@ -6,9 +6,10 @@
     "test": "playwright test",
     "build": "python3 build.py",
     "lint": "eslint .",
-    "format:check": "prettier --check days playwright.config.ts eslint.config.mjs",
+    "format:check": "prettier --check days site/tests playwright.config.ts playwright.site.config.ts eslint.config.mjs",
     "typecheck": "tsc -p .",
-    "verify": "npm run typecheck && npm run lint && npm run format:check && playwright test"
+    "verify": "npm run typecheck && npm run lint && npm run format:check && playwright test && npm run test:site",
+    "test:site": "python3 build.py && playwright test -c playwright.site.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -16,6 +17,7 @@
     "@types/node": "22.20.8",
     "eslint": "10.17.0",
     "eslint-plugin-playwright": "2.12.3",
+    "globals": "17.15.0",
     "prettier": "3.10.3",
     "typescript": "5.5.4",
     "typescript-eslint": "8.76.0"

@@ -33,6 +33,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python build.py
+      - run: npx playwright test -c playwright.site.config.ts   # the website itself, on the built _site
       - if: failure()
         uses: actions/upload-artifact@v7
         with:
