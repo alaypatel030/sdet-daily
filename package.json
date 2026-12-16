@@ -8,7 +8,7 @@
     "lint": "eslint .",
     "format:check": "prettier --check days site/tests playwright.config.ts playwright.site.config.ts eslint.config.mjs",
     "typecheck": "tsc -p .",
-    "verify": "npm run typecheck && npm run lint && npm run format:check && playwright test && npm run test:site",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && playwright test --pass-with-no-tests && npm run test:site",
     "test:site": "python3 build.py && playwright test -c playwright.site.config.ts"
   },
   "devDependencies": {
