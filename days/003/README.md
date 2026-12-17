@@ -20,19 +20,19 @@ It is the same page for everyone. It sees which computer you are on and picks it
 top, then shows the right button under "Or get a prebuilt Node.js". If it picked the wrong one, change the **for**
 box by hand.
 
-Want the file straight away? These are the direct links for Node.js 26.15.0, from
-[nodejs.org/dist/v26.15.0](https://nodejs.org/dist/v26.15.0/):
+Want the file straight away? These are the direct links for Node.js 26.15.1, from
+[nodejs.org/dist/v26.15.1](https://nodejs.org/dist/v26.15.1/):
 
-- Windows, most laptops (x64): [node-v26.15.0-x64.msi](https://nodejs.org/dist/v26.15.0/node-v26.15.0-x64.msi)
-- Windows on an Arm laptop (Snapdragon, Surface Pro X): [node-v26.15.0-arm64.msi](https://nodejs.org/dist/v26.15.0/node-v26.15.0-arm64.msi)
-- Mac, Apple chip or Intel: [node-v26.15.0.pkg](https://nodejs.org/dist/v26.15.0/node-v26.15.0.pkg)
+- Windows, most laptops (x64): [node-v26.15.1-x64.msi](https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi)
+- Windows on an Arm laptop (Snapdragon, Surface Pro X): [node-v26.15.1-arm64.msi](https://nodejs.org/dist/v26.15.1/node-v26.15.1-arm64.msi)
+- Mac, Apple chip or Intel: [node-v26.15.1.pkg](https://nodejs.org/dist/v26.15.1/node-v26.15.1.pkg)
 
 ## 2. Pick the version
 
 On the download page, keep the **LTS** version. LTS means long-term support: it gets
 fixes for years, so it is the safe pick for testing.
 
-On 17 December 2026 the newest LTS is **Node.js 26.15.0**. Playwright works with Node.js 22, 24 or 26, so any of
+On 17 December 2026 the newest LTS is **Node.js 26.15.1**. Playwright works with Node.js 22, 24 or 26, so any of
 those three is fine. If you are starting fresh, take 26.
 
 | Version | Status today | Gets fixes until |
@@ -87,7 +87,7 @@ node -v
 On our machine it prints:
 
 ```text
-v26.15.0
+v26.15.1
 ```
 
 You see a version that starts with `v22`, `v24` or `v26`: it worked.
@@ -100,7 +100,7 @@ npm comes with Node. It is the tool that downloads Playwright on day 5. Check it
 npm -v
 ```
 
-On our machine, with Node.js 26.15.0, it prints:
+On our machine, with Node.js 26.15.1, it prints:
 
 ```text
 11.21.3
@@ -119,7 +119,7 @@ node -e "console.log('Node works. Version', process.version)"
 On our machine it prints:
 
 ```text
-Node works. Version v26.15.0
+Node works. Version v26.15.1
 ```
 
 If you see that line, Node is ready for Playwright.
@@ -140,9 +140,9 @@ If you see that line, Node is ready for Playwright.
 
 Sources, all checked on 17 December 2026: versions and dates from [nodejs.org](https://nodejs.org/en/about/previous-releases)
 and the Node.js release schedule ([github.com/nodejs/Release](https://github.com/nodejs/Release)); the nvm commands from
-the nodejs.org download page; the installer files from [nodejs.org/dist/v26.15.0](https://nodejs.org/dist/v26.15.0/);
+the nodejs.org download page; the installer files from [nodejs.org/dist/v26.15.1](https://nodejs.org/dist/v26.15.1/);
 the Node versions Playwright supports from [playwright.dev](https://playwright.dev/docs/intro). The output above comes
-from installing Node.js 26.15.0 on our Linux machine (arm64) and running each command.
+from installing Node.js 26.15.1 on our Linux machine (arm64) and running each command.
 
 ## Next
 
