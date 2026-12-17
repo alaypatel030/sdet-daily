@@ -115,6 +115,7 @@ class _Reader:
     cfg: SiteConfig
     root: Path
     errors: list[str] = field(default_factory=list)
+    preview: bool = False   # include draft days (build.py --preview, for the overnight page recording)
 
     def levels(self) -> tuple[Level, ...]:
         raw = json.loads((self.root / "levels.json").read_text())
@@ -130,7 +131,7 @@ class _Reader:
         if not meta_path.is_file():
             return Day(n, level)
         meta = json.loads(meta_path.read_text())
-        if meta.get("draft"):          # built overnight, waiting for Alay's go
+        if meta.get("draft") and not self.preview:   # built overnight, waiting for Alay's go (preview shows it)
             return Day(n, level)
         if meta.get("day") != n:
             self.errors.append(f"{meta_path}: says day {meta.get('day')}")
@@ -154,8 +155,8 @@ class _Reader:
                    shorts=tuple(shorts), has_cover=(folder / "cover.jpg").is_file())
 
 
-def load_course(root: Path, cfg: SiteConfig) -> Course:
-    reader = _Reader(cfg, root)
+def load_course(root: Path, cfg: SiteConfig, preview: bool = False) -> Course:
+    reader = _Reader(cfg, root, preview=preview)
     levels = reader.levels()
     days = tuple(reader.day(n, next(lv for lv in levels if lv.holds(n))) for n in range(1, cfg.days + 1))
     released = [d.number for d in days if d.out]

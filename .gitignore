@@ -10,3 +10,4 @@ curriculum.txt
 publishing/
 drafts/
 !site/media/*.mp4
+_preview/

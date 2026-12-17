@@ -49,9 +49,10 @@ def _write_day(out: Path, renderer: Renderer, d: Day) -> None:
             shutil.copy(d.folder / name, folder / name)
 
 
-def build(root: Path, out: Path) -> Course:
+def build(root: Path, out: Path, preview: bool = False) -> Course:
+    """preview: draft days too, for the overnight video's page recording; never published, never COURSE.md."""
     cfg = load_config(root / "site.json")
-    course = load_course(root, cfg)
+    course = load_course(root, cfg, preview)
     check_scripts(course)
     renderer = Renderer(root, cfg, course)
 
@@ -73,5 +74,6 @@ def build(root: Path, out: Path) -> Course:
     (out / "days.json").write_text(search_index(course))
     for d in course.released:
         _write_day(out, renderer, d)
-    (root / "COURSE.md").write_text(course_md(cfg, course))
+    if not preview:
+        (root / "COURSE.md").write_text(course_md(cfg, course))
     return course

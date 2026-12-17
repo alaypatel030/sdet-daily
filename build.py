@@ -24,8 +24,10 @@ from sitegen.content import ContentError
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parent
+    preview = "--preview" in sys.argv          # drafts included, into _preview/ (never published)
+    dest = root / ("_preview" if preview else "_site")
     try:
-        course = build(root, root / "_site")
+        course = build(root, dest, preview)
     except (ConfigError, ContentError) as e:
         sys.exit(f"build stopped: {e}")
-    print(f"built: {len(course.released)} of {course.total} days out -> {root / '_site'}")
+    print(f"built: {len(course.released)} of {course.total} days out -> {dest}")
