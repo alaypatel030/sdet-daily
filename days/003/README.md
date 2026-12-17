@@ -3,11 +3,33 @@
 Playwright runs on Node.js. Today you install it and check that it works. It takes about five minutes.
 
 Yesterday you typed `node -v`. If it printed `v22`, `v24` or `v26` at the start, you already have a version that
-works. You can skip to step 4 to check npm, then you are done for today.
+works. You can skip to step 5 to check npm, then you are done for today.
 
-## 1. Pick the version
+## 1. Open the right page
 
-Go to [nodejs.org](https://nodejs.org/en/download). Pick the **LTS** version. LTS means long-term support: it gets
+Node.js has one official home: **nodejs.org**. Type it in yourself, or use the links below. Skip search ads and
+"free download" sites: they can hand you an old or changed copy.
+
+| Your computer | Open this page | Click this |
+|---|---|---|
+| Windows | [nodejs.org/en/download](https://nodejs.org/en/download) | The green **Windows Installer (.msi)** button |
+| Mac | [nodejs.org/en/download](https://nodejs.org/en/download) | The green **macOS Installer (.pkg)** button |
+| Linux | [nodejs.org/en/download](https://nodejs.org/en/download) | Nothing to download: copy the **nvm** commands in the box |
+
+It is the same page for everyone. It sees which computer you are on and picks it for you in the **for** box at the
+top, then shows the right button under "Or get a prebuilt Node.js". If it picked the wrong one, change the **for**
+box by hand.
+
+Want the file straight away? These are the direct links for Node.js 26.15.0, from
+[nodejs.org/dist/v26.15.0](https://nodejs.org/dist/v26.15.0/):
+
+- Windows, most laptops (x64): [node-v26.15.0-x64.msi](https://nodejs.org/dist/v26.15.0/node-v26.15.0-x64.msi)
+- Windows on an Arm laptop (Snapdragon, Surface Pro X): [node-v26.15.0-arm64.msi](https://nodejs.org/dist/v26.15.0/node-v26.15.0-arm64.msi)
+- Mac, Apple chip or Intel: [node-v26.15.0.pkg](https://nodejs.org/dist/v26.15.0/node-v26.15.0.pkg)
+
+## 2. Pick the version
+
+On the download page, keep the **LTS** version. LTS means long-term support: it gets
 fixes for years, so it is the safe pick for testing.
 
 On 17 December 2026 the newest LTS is **Node.js 26.15.0**. Playwright works with Node.js 22, 24 or 26, so any of
@@ -21,7 +43,7 @@ those three is fine. If you are starting fresh, take 26.
 
 Skip anything marked **Alpha** or **Current**. Those are for people who build Node itself, not for testers.
 
-## 2. Install it
+## 3. Install it
 
 ### Windows
 
@@ -54,7 +76,7 @@ nvm install 26
 
 nvm works on a Mac too, if you like the terminal more than an installer.
 
-## 3. Check Node
+## 4. Check Node
 
 Open a new terminal and type:
 
@@ -70,7 +92,7 @@ v26.15.0
 
 You see a version that starts with `v22`, `v24` or `v26`: it worked.
 
-## 4. Check npm
+## 5. Check npm
 
 npm comes with Node. It is the tool that downloads Playwright on day 5. Check it is there:
 
@@ -86,7 +108,7 @@ On our machine, with Node.js 26.15.0, it prints:
 
 Any number is fine. It just has to print one.
 
-## 5. Run one line of JavaScript
+## 6. Run one line of JavaScript
 
 One last check. This asks Node to run a tiny program and print the answer:
 
