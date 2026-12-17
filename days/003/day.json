@@ -5,5 +5,13 @@
   "hook": "Playwright runs on Node.js. Let's install it.",
   "learn": "Download the LTS version, then type node -v to check it worked.",
   "level": "Fresher",
-  "module": "Start here"
+  "module": "Start here",
+  "videos": {
+    "shorts": [
+      {
+        "youtube": "SFskMityv0c",
+        "tiktok": "https://www.tiktok.com/@sdet.daily/video/7720027132591672590"
+      }
+    ]
+  }
 }
