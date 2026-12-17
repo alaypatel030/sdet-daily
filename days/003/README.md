@@ -1,0 +1,127 @@
+# Day 3: Install Node.js
+
+Playwright runs on Node.js. Today you install it and check that it works. It takes about five minutes.
+
+Yesterday you typed `node -v`. If it printed `v22`, `v24` or `v26` at the start, you already have a version that
+works. You can skip to step 4 to check npm, then you are done for today.
+
+## 1. Pick the version
+
+Go to [nodejs.org](https://nodejs.org/en/download). Pick the **LTS** version. LTS means long-term support: it gets
+fixes for years, so it is the safe pick for testing.
+
+On 17 December 2026 the newest LTS is **Node.js 26.15.0**. Playwright works with Node.js 22, 24 or 26, so any of
+those three is fine. If you are starting fresh, take 26.
+
+| Version | Status today | Gets fixes until |
+|---|---|---|
+| Node.js 26 | LTS (newest) | 30 April 2029 |
+| Node.js 24 | LTS | 30 April 2028 |
+| Node.js 22 | LTS | 30 April 2027 |
+
+Skip anything marked **Alpha** or **Current**. Those are for people who build Node itself, not for testers.
+
+## 2. Install it
+
+### Windows
+
+1. On the download page, pick Windows and the **Windows Installer (.msi)**. Most laptops need the x64 one.
+2. Open the file and click Next until it finishes. Keep the default boxes ticked.
+3. Close any terminal you had open, then open a new one. A terminal only sees new programs when it starts.
+
+### Mac
+
+1. On the download page, pick macOS and the **macOS Installer (.pkg)**. The same file works on Apple chips and on
+   Intel Macs.
+2. Open the file and follow the steps.
+3. Open a new Terminal window.
+
+### Linux
+
+The download page suggests **nvm**, a small tool that installs Node for you and lets you switch versions later.
+These are the commands from nodejs.org:
+
+```bash
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+
+# in lieu of restarting the shell
+\. "$HOME/.nvm/nvm.sh"
+
+# Download and install Node.js:
+nvm install 26
+```
+
+nvm works on a Mac too, if you like the terminal more than an installer.
+
+## 3. Check Node
+
+Open a new terminal and type:
+
+```bash
+node -v
+```
+
+On our machine it prints:
+
+```text
+v26.15.0
+```
+
+You see a version that starts with `v22`, `v24` or `v26`: it worked.
+
+## 4. Check npm
+
+npm comes with Node. It is the tool that downloads Playwright on day 5. Check it is there:
+
+```bash
+npm -v
+```
+
+On our machine, with Node.js 26.15.0, it prints:
+
+```text
+11.21.3
+```
+
+Any number is fine. It just has to print one.
+
+## 5. Run one line of JavaScript
+
+One last check. This asks Node to run a tiny program and print the answer:
+
+```bash
+node -e "console.log('Node works. Version', process.version)"
+```
+
+On our machine it prints:
+
+```text
+Node works. Version v26.15.0
+```
+
+If you see that line, Node is ready for Playwright.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `node: command not found` or "not recognized" | Close the terminal and open a new one. Still there? Restart the computer. |
+| An old number like `v18` or `v20` | Install the LTS version again. It replaces the old one. |
+| Linux: `nvm: command not found` | Run the line that starts with `\.` again, or open a new terminal. |
+
+## Your checklist
+
+- I installed the LTS version of Node.js.
+- `node -v` prints a version that starts with `v22`, `v24` or `v26`.
+- `npm -v` prints a number.
+
+Sources, all checked on 17 December 2026: versions and dates from [nodejs.org](https://nodejs.org/en/about/previous-releases)
+and the Node.js release schedule ([github.com/nodejs/Release](https://github.com/nodejs/Release)); the nvm commands from
+the nodejs.org download page; the installer files from [nodejs.org/dist/v26.15.0](https://nodejs.org/dist/v26.15.0/);
+the Node versions Playwright supports from [playwright.dev](https://playwright.dev/docs/intro). The output above comes
+from installing Node.js 26.15.0 on our Linux machine (arm64) and running each command.
+
+## Next
+
+Day 4: install VS Code and open its built-in terminal.

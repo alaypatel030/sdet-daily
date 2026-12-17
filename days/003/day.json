@@ -1,0 +1,10 @@
+{
+  "day": 3,
+  "kind": "lesson",
+  "title": "Install Node.js",
+  "hook": "Playwright runs on Node.js. Let's install it.",
+  "learn": "Download the LTS version, then type node -v to check it worked.",
+  "level": "Fresher",
+  "module": "Start here",
+  "draft": true
+}
