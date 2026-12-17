@@ -48,8 +48,10 @@ Skip anything marked **Alpha** or **Current**. Those are for people who build No
 ### Windows
 
 1. On the download page, pick Windows and the **Windows Installer (.msi)**. Most laptops need the x64 one.
-2. Open the file and click Next until it finishes. Keep the default boxes ticked.
-3. Close any terminal you had open, then open a new one. A terminal only sees new programs when it starts.
+2. Open the file and click Next until it finishes. One screen, **Tools for Native Modules**, offers to install
+   extra tools (and Chocolatey): leave that box unticked. Playwright does not need them.
+3. Close any terminal you had open, then open a new one: **Terminal** from the Start menu (it opens PowerShell).
+   A terminal only sees new programs when it starts.
 
 ### Mac
 
@@ -108,6 +110,14 @@ On our machine, with Node.js 26.15.1, it prints:
 
 Any number is fine. It just has to print one.
 
+**Windows:** PowerShell may answer `npm.ps1 cannot be loaded because running scripts is disabled on this system`.
+That is Windows' default safety setting, not a broken install. Type `npm.cmd -v` instead, or allow your own
+scripts once and try again:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
 ## 6. Run one line of JavaScript
 
 One last check. This asks Node to run a tiny program and print the answer:
@@ -128,7 +138,9 @@ If you see that line, Node is ready for Playwright.
 
 | What you see | What to do |
 |---|---|
-| `node: command not found` or "not recognized" | Close the terminal and open a new one. Still there? Restart the computer. |
+| Windows: `'node' is not recognized as an internal or external command` | Close the terminal and open a new one. Still there? Restart the computer. |
+| Mac: `zsh: command not found: node` | Close Terminal and open a new window. Still there? Install the .pkg again. |
+| Windows: `npm.ps1 cannot be loaded because running scripts is disabled` | Type `npm.cmd -v`, or run the `Set-ExecutionPolicy` line from step 5. |
 | An old number like `v18` or `v20` | Install the LTS version again. It replaces the old one. |
 | Linux: `nvm: command not found` | Run the line that starts with `\.` again, or open a new terminal. |
 
@@ -142,7 +154,9 @@ Sources, all checked on 17 December 2026: versions and dates from [nodejs.org](h
 and the Node.js release schedule ([github.com/nodejs/Release](https://github.com/nodejs/Release)); the nvm commands from
 the nodejs.org download page; the installer files from [nodejs.org/dist/v26.15.1](https://nodejs.org/dist/v26.15.1/);
 the Node versions Playwright supports from [playwright.dev](https://playwright.dev/docs/intro). The output above comes
-from installing Node.js 26.15.1 on our Linux machine (arm64) and running each command.
+from installing Node.js 26.15.1 on our Linux machine (arm64) and running each command. Windows' default script
+policy and the npm.ps1 fix from Microsoft's [execution policy guide](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1);
+the installer screens from the Node.js installer source ([nodejs/node](https://github.com/nodejs/node/tree/main/tools/msvs/msi)).
 
 ## Next
 
