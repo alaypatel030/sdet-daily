@@ -6,7 +6,7 @@ import playwright from 'eslint-plugin-playwright';
 import globals from 'globals';
 
 export default defineConfig(
-  { ignores: ['node_modules/', '_site/', 'playwright-report/', 'test-results/'] },
+  { ignores: ['node_modules/', '_site/', '_preview/', 'playwright-report/', 'test-results/'] },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
