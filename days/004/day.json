@@ -1,0 +1,10 @@
+{
+  "day": 4,
+  "kind": "lesson",
+  "title": "VS Code and the terminal",
+  "hook": "Your editor and your command line in one window.",
+  "learn": "Install VS Code and open its built-in terminal.",
+  "level": "Fresher",
+  "module": "Start here",
+  "draft": true
+}
