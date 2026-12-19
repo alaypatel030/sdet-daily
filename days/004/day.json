@@ -5,5 +5,12 @@
   "hook": "Your editor and your command line in one window.",
   "learn": "Install VS Code and open its built-in terminal.",
   "level": "Fresher",
-  "module": "Start here"
+  "module": "Start here",
+  "videos": {
+    "shorts": [
+      {
+        "youtube": "U4-yoWt7GCE"
+      }
+    ]
+  }
 }
